@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- film strip body -->
+    <path
+        android:fillColor="#FFD27A"
+        android:pathData="M24,34 H84 A2,2 0 0 1 86,36 V72 A2,2 0 0 1 84,74 H24 A2,2 0 0 1 22,72 V36 A2,2 0 0 1 24,34 Z" />
+    <!-- sprocket holes top -->
+    <path
+        android:fillColor="#1A1614"
+        android:pathData="M27,38 h6 v5 h-6 z M37,38 h6 v5 h-6 z M47,38 h6 v5 h-6 z M57,38 h6 v5 h-6 z M67,38 h6 v5 h-6 z M77,38 h4 v5 h-4 z" />
+    <!-- sprocket holes bottom -->
+    <path
+        android:fillColor="#1A1614"
+        android:pathData="M27,65 h6 v5 h-6 z M37,65 h6 v5 h-6 z M47,65 h6 v5 h-6 z M57,65 h6 v5 h-6 z M67,65 h6 v5 h-6 z M77,65 h4 v5 h-4 z" />
+    <!-- frame window: half orange negative, half converted positive -->
+    <path
+        android:fillColor="#C4651F"
+        android:pathData="M27,46 h27 v16 h-27 z" />
+    <path
+        android:fillColor="#4FA3D1"
+        android:pathData="M54,46 h27 v16 h-27 z" />
+    <path
+        android:fillColor="#1A1614"
+        android:pathData="M53,46 h2 v16 h-2 z" />
+</vector>

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <android.opengl.GLSurfaceView
+        android:id="@+id/glView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <com.filmsee.scanner.OverlayView
+        android:id="@+id/overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- 左侧功能栏，两列小按钮，内容在代码里生成 -->
+    <LinearLayout
+        android:id="@+id/leftRail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="10dp"
+        android:orientation="horizontal" />
+
+    <!-- 右侧快门区 -->
+    <LinearLayout
+        android:id="@+id/rightRail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|center_vertical"
+        android:layout_marginEnd="12dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <ImageButton
+            android:id="@+id/thumbBtn"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_round"
+            android:contentDescription="最近一张"
+            android:scaleType="centerCrop" />
+
+        <ImageButton
+            android:id="@+id/shutterBtn"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_shutter"
+            android:contentDescription="拍摄" />
+
+        <TextView
+            android:id="@+id/autoBtn"
+            android:layout_width="46dp"
+            android:layout_height="34dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_round"
+            android:gravity="center"
+            android:text="重算"
+            android:textColor="#FFD27A"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/panelBtn"
+            android:layout_width="46dp"
+            android:layout_height="34dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_round"
+            android:gravity="center"
+            android:text="调色"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!--
+        调色面板。marginEnd 给右侧快门栏让位——面板打开时还得能按快门，
+        也得能再点一次「调色」收起来。面板自己也带一个收起按钮兜底。
+    -->
+    <LinearLayout
+        android:id="@+id/panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginEnd="92dp"
+        android:background="@drawable/bg_panel"
+        android:orientation="vertical"
+        android:paddingStart="14dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="10dp"
+        android:paddingBottom="8dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="4dp">
+
+            <TextView
+                android:id="@+id/panelTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="调色 · 带「自」标的滑块跟随自动分析，手动拖动即锁定"
+                android:textColor="#99FFFFFF"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/panelCloseBtn"
+                android:layout_width="62dp"
+                android:layout_height="28dp"
+                android:background="@drawable/bg_round"
+                android:gravity="center"
+                android:text="收起 ▾"
+                android:textColor="#FFD27A"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/panelCols"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </LinearLayout>
+</FrameLayout>

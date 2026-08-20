@@ -1,0 +1,9 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+
+# 只发布最新版 APK
+releases/*.apk
+!releases/dmin-v1.3.apk
