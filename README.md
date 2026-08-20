@@ -143,8 +143,6 @@ GPU 每 4 帧把框内画面渲进一张 128×86 的**浮点**小图（8bit 精�
 
 ---
 
----
-
 ## 界面
 
 ### 左栏（两列，点击循环切换）
@@ -207,9 +205,11 @@ GPU 每 4 帧把框内画面渲进一张 128×86 的**浮点**小图（8bit 精�
 
 ## 已知限制
 
-- **只在小米 13（Android 16 / HyperOS）上实测过。** 其它机型理论上可跑，
-  但相机 HAL 的差异（尤其是 `getTransformMatrix()` 的行为）是主要风险点。
-  第一次运行如果黑屏，抓 `adb logcat -s DminGL:E DminRender:E` 看着色器编译日志。
+- **只在小米 13（2211133C / Android 16 / HyperOS OS3.0.308.0）上实测过。**
+  其它机型理论上可跑，但相机 HAL 的差异——尤其是
+  `SurfaceTexture.getTransformMatrix()` 往里塞什么——是主要风险点。
+  第一次运行如果黑屏，抓 `adb logcat -s DminGL:E DminRender:E` 看着色器编译日志，
+  完整的验证步骤见[开发笔记](DEVELOPING.md#六装完之后怎么确认真的能用)。
 - **小米可能不向第三方 App 暴露全部物理镜头。** 如果「镜头」按钮只有一颗，
   说明系统挡住了，只能用主摄 + 数码变焦。
 - **成片走 JPEG 通道**，受 ISP 的色调映射影响。已经用拍下来的那一帧重算色阶来吸收这个差异，
@@ -239,15 +239,35 @@ GPU 每 4 帧把框内画面渲进一张 128×86 的**浮点**小图（8bit 精�
 
 需要 **JDK 17**、**Gradle 8.11+**、**Android SDK**（compileSdk 34，build-tools 34 或 35）。
 
+`local.properties` 不在版本控制里，克隆后在项目根目录自己建一个，指向本机 SDK
+（**用正斜杠**——`.properties` 里反斜杠是转义符，`C:\Users\...` 的 `\U` 会被吃掉）：
+
 ```properties
 sdk.dir=C:/Users/你的用户名/AppData/Local/Android/Sdk
 ```
 
-装到手机：
+```bash
+JAVA_HOME=/path/to/jdk-17 gradle assembleRelease
+```
+
+产物在 `app/build/outputs/apk/release/app-release.apk`。装到手机：
 
 ```bash
 adb install -r releases/dmin-v1.3.apk
 ```
+
+> 项目没有 gradle wrapper，编译依赖本机装的 gradle 版本。这是已知的工程缺口。
+
+### 遇到问题看这里
+
+[**开发笔记 DEVELOPING.md**](DEVELOPING.md) —— 实际踩过并验证过解法的坑：
+
+- `adb devices` 是空的 —— 用 USB 的 VID 一眼区分「USB调试没开」和「真的有问题」
+- 覆盖安装报 `INSTALL_FAILED_UPDATE_INCOMPATIBLE` —— debug 签名分裂，怎么查怎么解
+- 怎么确认手机上装的到底是哪一版（元数据不可信，得比哈希）
+- 怎么判断两个 APK 是不是同一份代码
+- Windows + Git Bash 的路径转义坑
+- 装完之后的实机验证清单
 
 ---
 
